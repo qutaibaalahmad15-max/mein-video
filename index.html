@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Mein Video">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <title>Mein Video</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; width: 100%; height: 100%;
+      background: #000; overflow: hidden;
+    }
+    body {
+      position: fixed; inset: 0;
+      display: grid; place-items: center;
+    }
+    video {
+      width: 100%; height: 100%;
+      object-fit: contain;
+      background: #000;
+    }
+  </style>
+</head>
+<body>
+  <video id="v" autoplay muted loop playsinline webkit-playsinline preload="auto">
+    <source src="video.mp4" type="video/mp4">
+  </video>
+  <script>
+    const video = document.getElementById('v');
+    // iOS may block autoplay in some situations; muted autoplay is the
+    // most compatible option. If blocked, one tap may be required.
+    video.play().catch(() => {});
+  </script>
+</body>
+</html>
